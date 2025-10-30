@@ -1,0 +1,15 @@
+{
+  "name": "web-frontend",
+  "version": "1.0.0",
+  "private": true,
+  "description": "P2P web frontend and action logger",
+  "scripts": {
+    "ws": "node api/websocket-server.js"
+  },
+  "dependencies": {
+    "ws": "^8.18.0"
+  }
+}
+
+
+

@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>P2P File Sharing System - Visual Interface</title>
+    <link rel="stylesheet" href="assets/css/main.css">
+    <link rel="stylesheet" href="assets/css/components.css">
+    <link rel="stylesheet" href="assets/css/flowchart.css">
+    <link rel="stylesheet" href="assets/css/user-management.css">
+    <link rel="stylesheet" href="assets/css/admin.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script>
+        // Check if user is logged in
+        if (sessionStorage.getItem('isLoggedIn') !== 'true') {
+            window.location.href = 'login.html';
+        }
+        
+        // Apply admin class to body if user is admin
+        window.addEventListener('DOMContentLoaded', () => {
+            const userRole = sessionStorage.getItem('userRole');
+            if (userRole === 'admin') {
+                document.body.classList.add('is-admin');
+            }
+        });
+    </script>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1>
+                    <i class="fas fa-share-alt"></i> P2P File Sharing System
+                    <span id="admin-badge" class="admin-badge admin-only" style="display: none;">
+                        <i class="fas fa-crown"></i> ADMIN
+                    </span>
+                </h1>
+                <div class="connection-status">
+                    <span id="connection-status" class="status-indicator online">Online</span>
+                    <span id="user-info" class="user-info"></span>
+                    <button id="user-management-btn" class="btn btn-small btn-secondary" onclick="userManager.showUserManagementDialog()">
+                        <i class="fas fa-users"></i> Manage Users
+                    </button>
+                    <button id="logout-btn" class="btn btn-small btn-danger" onclick="logout()">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Admin Panel (Only visible to admins) -->
+        <div id="admin-panel" class="admin-panel admin-only" style="display: none;">
+            <div class="admin-panel-header">
+                <h2><i class="fas fa-shield-alt"></i> Admin Control Panel</h2>
+                <button class="btn btn-small btn-secondary" onclick="toggleAdminPanel()">
+                    <i class="fas fa-chevron-up" id="admin-toggle-icon"></i>
+                </button>
+            </div>
+            
+            <div id="admin-panel-content">
+                <div class="admin-alert info">
+                    <i class="fas fa-info-circle"></i>
+                    <span>You have full administrative access to all system features and user data.</span>
+                </div>
+
+                <!-- Admin Statistics -->
+                <div class="admin-stats">
+                    <div class="stat-card">
+                        <div class="stat-card-icon"><i class="fas fa-users"></i></div>
+                        <div class="stat-card-label">Total Users</div>
+                        <div class="stat-card-value" id="stat-users">3</div>
+                    </div>
+                    <div class="stat-card success">
+                        <div class="stat-card-icon"><i class="fas fa-network-wired"></i></div>
+                        <div class="stat-card-label">Active Peers</div>
+                        <div class="stat-card-value" id="stat-peers">0</div>
+                    </div>
+                    <div class="stat-card warning">
+                        <div class="stat-card-icon"><i class="fas fa-file"></i></div>
+                        <div class="stat-card-label">Shared Files</div>
+                        <div class="stat-card-value" id="stat-files">0</div>
+                    </div>
+                    <div class="stat-card info">
+                        <div class="stat-card-icon"><i class="fas fa-users-cog"></i></div>
+                        <div class="stat-card-label">Groups</div>
+                        <div class="stat-card-value" id="stat-groups">0</div>
+                    </div>
+                </div>
+
+                <!-- Admin Actions -->
+                <div class="admin-section">
+                    <h3 class="admin-section-title">
+                        <i class="fas fa-tools"></i> Quick Actions
+                    </h3>
+                    <div class="admin-actions">
+                        <div class="admin-action-card" onclick="viewAllUsers()">
+                            <div class="admin-action-card-icon"><i class="fas fa-users"></i></div>
+                            <h3>View All Users</h3>
+                            <p>Manage user accounts, permissions, and activity</p>
+                        </div>
+                        <div class="admin-action-card" onclick="viewAllFiles()">
+                            <div class="admin-action-card-icon"><i class="fas fa-folder-open"></i></div>
+                            <h3>View All Files</h3>
+                            <p>Browse and manage all shared files in the system</p>
+                        </div>
+                        <div class="admin-action-card" onclick="viewSystemLogs()">
+                            <div class="admin-action-card-icon"><i class="fas fa-clipboard-list"></i></div>
+                            <h3>System Logs</h3>
+                            <p>View system activity, errors, and audit trails</p>
+                        </div>
+                        <div class="admin-action-card" onclick="manageGroups()">
+                            <div class="admin-action-card-icon"><i class="fas fa-layer-group"></i></div>
+                            <h3>Manage Groups</h3>
+                            <p>Create, edit, and delete sharing groups</p>
+                        </div>
+                        <div class="admin-action-card" onclick="viewNetworkStats()">
+                            <div class="admin-action-card-icon"><i class="fas fa-chart-line"></i></div>
+                            <h3>Network Statistics</h3>
+                            <p>Monitor bandwidth, connections, and performance</p>
+                        </div>
+                        <div class="admin-action-card" onclick="systemSettings()">
+                            <div class="admin-action-card-icon"><i class="fas fa-cog"></i></div>
+                            <h3>System Settings</h3>
+                            <p>Configure system parameters and preferences</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Activity -->
+                <div class="admin-section">
+                    <h3 class="admin-section-title">
+                        <i class="fas fa-history"></i> Recent Activity
+                    </h3>
+                    <div class="admin-table">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Time</th>
+                                    <th>User</th>
+                                    <th>Action</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="activity-log">
+                                <tr>
+                                    <td>Just now</td>
+                                    <td>admin</td>
+                                    <td>Logged in</td>
+                                    <td><span class="status-badge active">Success</span></td>
+                                    <td>
+                                        <div class="admin-controls">
+                                            <button class="btn btn-small btn-secondary" onclick="viewDetails()">
+                                                <i class="fas fa-eye"></i>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Left Panel - Command Flowchart -->
+            <div class="left-panel">
+                <div class="panel-header">
+                    <h2><i class="fas fa-sitemap"></i> Command Flowchart</h2>
+                    <p>Follow the visual guide to use the P2P system</p>
+                </div>
+                
+                <div class="flowchart-container">
+                    <div id="flowchart" class="flowchart"></div>
+                </div>
+                
+                <div class="current-step">
+                    <h3>Current Step</h3>
+                    <div id="current-step-info" class="step-info">
+                        <p>Welcome! Click "Start" to begin setting up your P2P client.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Panel - Status and Controls -->
+            <div class="right-panel">
+                <!-- Command Panel -->
+                <div class="command-panel">
+                    <h3><i class="fas fa-terminal"></i> Command Panel</h3>
+                    <div id="command-buttons" class="command-buttons">
+                        <button id="start-btn" class="btn btn-primary" onclick="startSystem()">
+                            <i class="fas fa-play"></i> Start System
+                        </button>
+                    </div>
+                    <div id="command-output" class="command-output">
+                        <div class="output-header">
+                            <span>System Output</span>
+                            <button id="clear-output" class="btn btn-small" onclick="clearOutput()">
+                                <i class="fas fa-trash"></i> Clear
+                            </button>
+                        </div>
+                        <div id="output-content" class="output-content"></div>
+                    </div>
+                </div>
+
+                <!-- Progress Panel -->
+                <div class="progress-panel">
+                    <h3><i class="fas fa-chart-line"></i> Progress Tracking</h3>
+                    <div id="progress-content" class="progress-content">
+                        <div class="progress-item">
+                            <span class="progress-label">System Status</span>
+                            <div class="progress-bar">
+                                <div id="system-progress" class="progress-fill" style="width: 0%"></div>
+                            </div>
+                            <span id="system-percentage" class="progress-percentage">0%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Peer Status Panel -->
+                <div class="peer-status-panel">
+                    <h3><i class="fas fa-network-wired"></i> Peer Connections</h3>
+                    <div id="peer-list" class="peer-list">
+                        <div class="no-peers">No peers connected</div>
+                    </div>
+                </div>
+
+                <!-- File Operations Panel -->
+                <div class="file-operations-panel">
+                    <h3><i class="fas fa-folder-open"></i> File Operations</h3>
+                    <div class="file-actions">
+                        <button id="upload-btn" class="btn btn-secondary" onclick="showUploadDialog()" disabled>
+                            <i class="fas fa-upload"></i> Upload File
+                        </button>
+                        <button id="download-btn" class="btn btn-secondary" onclick="showDownloadDialog()" disabled>
+                            <i class="fas fa-download"></i> Download File
+                        </button>
+                        <button id="list-files-btn" class="btn btn-secondary" onclick="listFiles()" disabled>
+                            <i class="fas fa-list"></i> List Files
+                        </button>
+                    </div>
+                    <div id="file-list" class="file-list">
+                        <div class="no-files">No files available</div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Modals -->
+        <div id="upload-modal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>Upload File</h3>
+                    <span class="close" onclick="closeModal('upload-modal')">&times;</span>
+                </div>
+                <div class="modal-body">
+                    <form id="upload-form">
+                        <div class="form-group">
+                            <label for="file-input">Select File:</label>
+                            <input type="file" id="file-input" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="group-select">Group:</label>
+                            <select id="group-select" required>
+                                <option value="">Select a group</option>
+                            </select>
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary">Upload</button>
+                            <button type="button" class="btn btn-secondary" onclick="closeModal('upload-modal')">Cancel</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div id="download-modal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>Download File</h3>
+                    <span class="close" onclick="closeModal('download-modal')">&times;</span>
+                </div>
+                <div class="modal-body">
+                    <form id="download-form">
+                        <div class="form-group">
+                            <label for="download-file-select">Select File:</label>
+                            <select id="download-file-select" required>
+                                <option value="">Select a file to download</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="save-path">Save to:</label>
+                            <input type="text" id="save-path" placeholder="Enter save path" required>
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary">Download</button>
+                            <button type="button" class="btn btn-secondary" onclick="closeModal('download-modal')">Cancel</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- User Management Modal -->
+        <div id="user-management-modal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3><i class="fas fa-users"></i> User Management</h3>
+                    <span class="close" onclick="userManager.closeModal('user-management-modal')">&times;</span>
+                </div>
+                <div class="modal-body">
+                    <div class="user-management-actions">
+                        <button class="btn btn-primary" onclick="userManager.showCreateUserDialog()">
+                            <i class="fas fa-user-plus"></i> Create New User
+                        </button>
+                    </div>
+                    <div id="user-list" class="user-list"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Create User Modal -->
+        <div id="create-user-modal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3><i class="fas fa-user-plus"></i> Create New User</h3>
+                    <span class="close" onclick="userManager.closeModal('create-user-modal')">&times;</span>
+                </div>
+                <div class="modal-body">
+                    <form id="create-user-form" onsubmit="userManager.handleCreateUserForm(event)">
+                        <div class="form-group">
+                            <label for="username">Username:</label>
+                            <input type="text" id="username" name="username" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="password">Password:</label>
+                            <input type="password" id="password" name="password" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email:</label>
+                            <input type="email" id="email" name="email">
+                        </div>
+                        <div class="form-group">
+                            <label for="displayName">Display Name:</label>
+                            <input type="text" id="displayName" name="displayName">
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary">Create User</button>
+                            <button type="button" class="btn btn-secondary" onclick="userManager.closeModal('create-user-modal')">Cancel</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="assets/js/main.js"></script>
+    <script src="assets/js/flowchart.js"></script>
+    <script src="assets/js/commands.js"></script>
+    <script src="assets/js/progress.js"></script>
+    <script src="assets/js/websocket.js"></script>
+    <script src="assets/js/user-manager.js"></script>
+    <script>
+        // Display logged in user and show admin features
+        window.addEventListener('load', () => {
+            const username = sessionStorage.getItem('username');
+            const userRole = sessionStorage.getItem('userRole');
+            const fullName = sessionStorage.getItem('fullName');
+            
+            if (username) {
+                const userInfo = document.getElementById('user-info');
+                if (userInfo) {
+                    userInfo.textContent = `${fullName || username}`;
+                }
+            }
+            
+            // Show admin features if user is admin
+            if (userRole === 'admin') {
+                showAdminFeatures();
+            }
+        });
+
+        // Show admin-specific features
+        function showAdminFeatures() {
+            // Show admin badge
+            const adminBadge = document.getElementById('admin-badge');
+            if (adminBadge) {
+                adminBadge.style.display = 'inline-flex';
+            }
+            
+            // Show admin panel
+            const adminPanel = document.getElementById('admin-panel');
+            if (adminPanel) {
+                adminPanel.style.display = 'block';
+            }
+            
+            // Log admin access
+            console.log('Admin features enabled');
+            logActivity('Admin panel accessed', 'info');
+        }
+
+        // Toggle admin panel collapse
+        function toggleAdminPanel() {
+            const content = document.getElementById('admin-panel-content');
+            const icon = document.getElementById('admin-toggle-icon');
+            
+            if (content.style.display === 'none') {
+                content.style.display = 'block';
+                icon.className = 'fas fa-chevron-up';
+            } else {
+                content.style.display = 'none';
+                icon.className = 'fas fa-chevron-down';
+            }
+        }
+
+        // Admin Functions
+        function viewAllUsers() {
+            alert('View All Users\n\nThis would show:\n• All registered users\n• User permissions\n• Activity logs\n• Account status\n\nFeature coming soon!');
+            logActivity('Viewed all users', 'info');
+        }
+
+        function viewAllFiles() {
+            alert('View All Files\n\nThis would show:\n• All shared files in system\n• File owners\n• Download statistics\n• File sizes and types\n\nFeature coming soon!');
+            logActivity('Viewed all files', 'info');
+        }
+
+        function viewSystemLogs() {
+            alert('System Logs\n\nThis would show:\n• System events\n• Error logs\n• User activity\n• Security events\n• Performance metrics\n\nFeature coming soon!');
+            logActivity('Viewed system logs', 'info');
+        }
+
+        function manageGroups() {
+            alert('Manage Groups\n\nThis would allow:\n• Create new groups\n• Edit group settings\n• Manage group members\n• Delete groups\n• Set permissions\n\nFeature coming soon!');
+            logActivity('Accessed group management', 'info');
+        }
+
+        function viewNetworkStats() {
+            alert('Network Statistics\n\nThis would show:\n• Bandwidth usage\n• Active connections\n• Transfer speeds\n• Peer distribution\n• Network health\n\nFeature coming soon!');
+            logActivity('Viewed network statistics', 'info');
+        }
+
+        function systemSettings() {
+            alert('System Settings\n\nThis would allow:\n• Configure server settings\n• Set security policies\n• Manage storage limits\n• Configure notifications\n• System maintenance\n\nFeature coming soon!');
+            logActivity('Accessed system settings', 'info');
+        }
+
+        function viewDetails() {
+            alert('Activity Details\n\nThis would show detailed information about the selected activity.');
+        }
+
+        // Log activity to the admin panel
+        function logActivity(action, status = 'active') {
+            const activityLog = document.getElementById('activity-log');
+            if (!activityLog) return;
+            
+            const now = new Date();
+            const timeStr = now.toLocaleTimeString();
+            const username = sessionStorage.getItem('username');
+            
+            const statusClass = status === 'info' ? 'active' : status;
+            const statusText = status === 'info' ? 'Success' : status;
+            
+            const row = document.createElement('tr');
+            row.innerHTML = `
+                <td>${timeStr}</td>
+                <td>${username}</td>
+                <td>${action}</td>
+                <td><span class="status-badge ${statusClass}">${statusText}</span></td>
+                <td>
+                    <div class="admin-controls">
+                        <button class="btn btn-small btn-secondary" onclick="viewDetails()">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                </td>
+            `;
+            
+            // Insert at the beginning
+            activityLog.insertBefore(row, activityLog.firstChild);
+            
+            // Keep only last 10 activities
+            while (activityLog.children.length > 10) {
+                activityLog.removeChild(activityLog.lastChild);
+            }
+        }
+
+        // Update statistics (demo function)
+        function updateStats() {
+            // This would normally fetch real data from the server
+            const stats = {
+                users: Math.floor(Math.random() * 10) + 3,
+                peers: Math.floor(Math.random() * 5),
+                files: Math.floor(Math.random() * 20),
+                groups: Math.floor(Math.random() * 5)
+            };
+            
+            document.getElementById('stat-users').textContent = stats.users;
+            document.getElementById('stat-peers').textContent = stats.peers;
+            document.getElementById('stat-files').textContent = stats.files;
+            document.getElementById('stat-groups').textContent = stats.groups;
+        }
+
+        // Update stats every 30 seconds
+        setInterval(() => {
+            if (sessionStorage.getItem('userRole') === 'admin') {
+                updateStats();
+            }
+        }, 30000);
+
+        // Logout function
+        function logout() {
+            if (confirm('Are you sure you want to logout?')) {
+                logActivity('Logged out', 'inactive');
+                sessionStorage.removeItem('isLoggedIn');
+                sessionStorage.removeItem('username');
+                sessionStorage.removeItem('userRole');
+                sessionStorage.removeItem('fullName');
+                window.location.href = 'login.html';
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,283 @@
+/* Flowchart CSS for P2P File Sharing System */
+
+.flowchart {
+    position: relative;
+    min-height: 520px;
+    background: #ffffff;
+    border-radius: 10px;
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    grid-auto-rows: minmax(80px, auto);
+    gap: 24px;
+    align-items: start;
+    padding: 24px;
+}
+
+.flowchart-step {
+    position: static;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 15px 20px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+    min-width: 150px;
+    text-align: center;
+    font-weight: 500;
+    font-size: 0.9rem;
+    border: 3px solid transparent;
+}
+
+.flowchart-step:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+}
+
+.flowchart-step.active {
+    background: linear-gradient(135deg, #48bb78 0%, #38a169 100%);
+    border-color: #2f855a;
+    box-shadow: 0 8px 25px rgba(72, 187, 120, 0.4);
+}
+
+.flowchart-step.completed {
+    background: linear-gradient(135deg, #ed8936 0%, #dd6b20 100%);
+    border-color: #c05621;
+    box-shadow: 0 8px 25px rgba(237, 137, 54, 0.4);
+}
+
+.flowchart-step.disabled {
+    background: #e2e8f0;
+    color: #a0aec0;
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+.flowchart-step.disabled:hover {
+    transform: none;
+    box-shadow: none;
+}
+
+.flowchart-step i {
+    display: block;
+    font-size: 1.5rem;
+    margin-bottom: 8px;
+}
+
+.flowchart-step .step-title {
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+
+.flowchart-step .step-description {
+    font-size: 0.8rem;
+    opacity: 0.9;
+    line-height: 1.3;
+}
+
+/* Connection Lines */
+.flowchart-connection {
+    position: absolute;
+    background: #cbd5e0;
+    z-index: 1;
+}
+
+.flowchart-connection.active {
+    background: #48bb78;
+    box-shadow: 0 0 10px rgba(72, 187, 120, 0.5);
+}
+
+.flowchart-connection.completed {
+    background: #ed8936;
+    box-shadow: 0 0 10px rgba(237, 137, 54, 0.5);
+}
+
+/* Horizontal connections */
+.flowchart-connection.horizontal {
+    height: 3px;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+/* Vertical connections */
+.flowchart-connection.vertical {
+    width: 3px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+/* Diagonal connections */
+.flowchart-connection.diagonal {
+    height: 3px;
+    transform-origin: left center;
+}
+
+/* Grid placement for steps */
+#step-start { grid-column: 2; grid-row: 1; }
+#step-authenticate { grid-column: 1; grid-row: 2; }
+#step-setup_peer { grid-column: 3; grid-row: 2; }
+#step-join_group { grid-column: 2; grid-row: 3; }
+#step-upload_file { grid-column: 1; grid-row: 4; }
+#step-download_file { grid-column: 3; grid-row: 4; }
+
+/* Hide connection lines for grid layout */
+.flowchart-connection { display: none; }
+
+/* Progress Indicator */
+.flowchart-progress {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: rgba(255, 255, 255, 0.9);
+    padding: 8px 12px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #4a5568;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* Step Tooltips */
+.flowchart-step::after {
+    content: attr(data-tooltip);
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #2d3748;
+    color: white;
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-size: 0.8rem;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+    z-index: 10;
+    margin-bottom: 5px;
+}
+
+.flowchart-step::before {
+    content: '';
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    border: 5px solid transparent;
+    border-top-color: #2d3748;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    z-index: 10;
+    margin-bottom: -5px;
+}
+
+.flowchart-step:hover::after,
+.flowchart-step:hover::before {
+    opacity: 1;
+}
+
+/* Animation Classes */
+.flowchart-step.animate-in {
+    animation: stepSlideIn 0.5s ease forwards;
+}
+
+.flowchart-step.animate-complete {
+    animation: stepComplete 0.6s ease forwards;
+}
+
+@keyframes stepSlideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-20px) scale(0.8);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes stepComplete {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.1);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+/* Responsive Flowchart */
+@media (max-width: 768px) {
+    .flowchart {
+        min-height: 300px;
+    }
+    
+    .flowchart-step {
+        min-width: 120px;
+        padding: 12px 15px;
+        font-size: 0.8rem;
+    }
+    
+    .flowchart-step i {
+        font-size: 1.2rem;
+        margin-bottom: 6px;
+    }
+    
+    .step-1 {
+        top: 15px;
+    }
+    
+    .step-2, .step-3 {
+        top: 100px;
+    }
+    
+    .step-4 {
+        top: 180px;
+    }
+    
+    .step-5, .step-6 {
+        top: 260px;
+    }
+    
+    .connection-1-2,
+    .connection-1-3 {
+        top: 50px;
+        width: 25%;
+    }
+    
+    .connection-2-4,
+    .connection-3-4 {
+        top: 150px;
+        width: 50%;
+    }
+    
+    .connection-4-5,
+    .connection-4-6 {
+        top: 240px;
+        width: 25%;
+    }
+}
+
+/* Dark Mode Support */
+@media (prefers-color-scheme: dark) {
+    .flowchart {
+        background: #2d3748;
+    }
+    
+    .flowchart-step.disabled {
+        background: #4a5568;
+        color: #718096;
+    }
+    
+    .flowchart-connection {
+        background: #4a5568;
+    }
+    
+    .flowchart-progress {
+        background: rgba(45, 55, 72, 0.9);
+        color: #e2e8f0;
+    }
+}

@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>P2P File Sharing System - Standalone</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            min-height: 100vh;
+        }
+        .container {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 30px;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+        }
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .step {
+            background: rgba(255, 255, 255, 0.2);
+            margin: 15px 0;
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 5px solid #48bb78;
+        }
+        .step h3 {
+            margin-top: 0;
+            color: #48bb78;
+        }
+        .command {
+            background: #2d3748;
+            color: #e2e8f0;
+            padding: 10px;
+            border-radius: 5px;
+            font-family: monospace;
+            margin: 10px 0;
+        }
+        .status {
+            padding: 10px;
+            border-radius: 5px;
+            margin: 10px 0;
+        }
+        .success { background: #48bb78; }
+        .warning { background: #ed8936; }
+        .error { background: #f56565; }
+        .info { background: #4299e1; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🚀 P2P File Sharing System</h1>
+        
+        <div class="status info">
+            <strong>Standalone Mode:</strong> This version runs without a web server. Follow the steps below to start the system.
+        </div>
+
+        <div class="step">
+            <h3>Step 1: Build the System</h3>
+            <p>Open Command Prompt in the project directory and run:</p>
+            <div class="command">make all</div>
+            <p>This compiles the C++ tracker and client applications.</p>
+        </div>
+
+        <div class="step">
+            <h3>Step 2: Start Tracker Server</h3>
+            <p>In a new Command Prompt window, run:</p>
+            <div class="command">bin\tracker.exe 8080</div>
+            <p>This starts the central tracker server on port 8080.</p>
+        </div>
+
+        <div class="step">
+            <h3>Step 3: Start Client</h3>
+            <p>In another Command Prompt window, run:</p>
+            <div class="command">bin\client.exe -t localhost:8080 -p 9090 -u alice -w password123</div>
+            <p>This starts a P2P client connected to the tracker.</p>
+        </div>
+
+        <div class="step">
+            <h3>Step 4: Start Another Client (Optional)</h3>
+            <p>To test file sharing, start another client:</p>
+            <div class="command">bin\client.exe -t localhost:8080 -p 9091 -u bob -w password456</div>
+            <p>This creates a second peer for testing file transfers.</p>
+        </div>
+
+        <div class="step">
+            <h3>Step 5: Use the System</h3>
+            <p>The clients will show command-line interfaces where you can:</p>
+            <ul>
+                <li>Create groups: <code>create_group group1</code></li>
+                <li>Join groups: <code>join_group group1</code></li>
+                <li>Upload files: <code>upload_file filename.txt group1</code></li>
+                <li>Download files: <code>download_file filename.txt group1</code></li>
+                <li>List files: <code>list_files group1</code></li>
+            </ul>
+        </div>
+
+        <div class="status success">
+            <strong>System Ready!</strong> You now have a working P2P file sharing system. The visual web interface requires a web server, but the core functionality works through the command-line clients.
+        </div>
+
+        <div class="status warning">
+            <strong>Note:</strong> For the full visual experience with flowcharts and real-time updates, you need to run a web server. Use: <code>python -m http.server 3000</code> in the web-frontend directory.
+        </div>
+    </div>
+</body>
+</html>

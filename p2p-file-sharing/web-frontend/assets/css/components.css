@@ -1,0 +1,489 @@
+/* Component-specific CSS for P2P File Sharing System */
+
+/* Command Panel Enhancements */
+.command-panel {
+    position: relative;
+    overflow: hidden;
+}
+
+.command-panel::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #667eea, #764ba2);
+}
+
+.command-buttons {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.command-buttons .btn {
+    justify-content: center;
+    padding: 15px 10px;
+    font-size: 0.85rem;
+}
+
+/* Progress Panel Enhancements */
+.progress-panel {
+    position: relative;
+}
+
+.progress-panel::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #48bb78, #38a169);
+}
+
+.progress-item {
+    background: #f7fafc;
+    padding: 12px;
+    border-radius: 8px;
+    border-left: 4px solid #48bb78;
+}
+
+.progress-item.warning {
+    border-left-color: #ed8936;
+}
+
+.progress-item.error {
+    border-left-color: #f56565;
+}
+
+/* Peer Status Panel Enhancements */
+.peer-status-panel {
+    position: relative;
+}
+
+.peer-status-panel::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #4299e1, #3182ce);
+}
+
+.peer-item {
+    position: relative;
+    transition: all 0.3s ease;
+}
+
+.peer-item:hover {
+    background: #edf2f7;
+    transform: translateX(5px);
+}
+
+.peer-item.online {
+    border-left: 4px solid #48bb78;
+}
+
+.peer-item.offline {
+    border-left: 4px solid #f56565;
+    opacity: 0.6;
+}
+
+.peer-item.connecting {
+    border-left: 4px solid #ed8936;
+}
+
+.peer-info {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.peer-address {
+    font-weight: 500;
+    color: #4a5568;
+}
+
+.peer-status {
+    font-size: 0.8rem;
+    color: #a0aec0;
+}
+
+.peer-stats {
+    display: flex;
+    gap: 10px;
+    font-size: 0.8rem;
+    color: #718096;
+}
+
+/* File Operations Panel Enhancements */
+.file-operations-panel {
+    position: relative;
+}
+
+.file-operations-panel::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #9f7aea, #805ad5);
+}
+
+.file-item {
+    position: relative;
+    transition: all 0.3s ease;
+}
+
+.file-item:hover {
+    background: #edf2f7;
+    transform: translateX(5px);
+}
+
+.file-item.uploading {
+    border-left: 4px solid #4299e1;
+}
+
+.file-item.downloading {
+    border-left: 4px solid #48bb78;
+}
+
+.file-item.completed {
+    border-left: 4px solid #ed8936;
+}
+
+.file-item.error {
+    border-left: 4px solid #f56565;
+}
+
+.file-details {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.file-name {
+    font-weight: 500;
+    color: #4a5568;
+    margin-bottom: 2px;
+}
+
+.file-meta {
+    display: flex;
+    gap: 15px;
+    font-size: 0.8rem;
+    color: #a0aec0;
+}
+
+.file-actions {
+    display: flex;
+    gap: 5px;
+}
+
+.file-action-btn {
+    padding: 4px 8px;
+    border: none;
+    border-radius: 4px;
+    background: #e2e8f0;
+    color: #4a5568;
+    cursor: pointer;
+    font-size: 0.8rem;
+    transition: all 0.3s ease;
+}
+
+.file-action-btn:hover {
+    background: #cbd5e0;
+}
+
+.file-action-btn.danger {
+    background: #fed7d7;
+    color: #c53030;
+}
+
+.file-action-btn.danger:hover {
+    background: #feb2b2;
+}
+
+/* Modal Enhancements */
+.modal-content {
+    animation: modalSlideIn 0.3s ease;
+}
+
+.modal-header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border-radius: 15px 15px 0 0;
+}
+
+.modal-header h3 {
+    color: white;
+}
+
+.close {
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.close:hover {
+    color: white;
+}
+
+/* Form Enhancements */
+.form-group {
+    position: relative;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+.form-group .form-label {
+    position: absolute;
+    top: -8px;
+    left: 12px;
+    background: white;
+    padding: 0 8px;
+    font-size: 0.8rem;
+    color: #667eea;
+    font-weight: 500;
+}
+
+/* Status Indicators */
+.status-indicator {
+    position: relative;
+    padding-left: 25px;
+}
+
+.status-indicator::before {
+    content: '';
+    position: absolute;
+    left: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: currentColor;
+}
+
+.status-indicator.online::before {
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(72, 187, 120, 0.7);
+    }
+    70% {
+        box-shadow: 0 0 0 10px rgba(72, 187, 120, 0);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(72, 187, 120, 0);
+    }
+}
+
+/* Loading States */
+.loading {
+    position: relative;
+    overflow: hidden;
+}
+
+.loading::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+    animation: loading 1.5s infinite;
+}
+
+@keyframes loading {
+    0% {
+        left: -100%;
+    }
+    100% {
+        left: 100%;
+    }
+}
+
+/* Notification System */
+.notification {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: white;
+    border-radius: 10px;
+    padding: 15px 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    z-index: 1001;
+    animation: notificationSlideIn 0.3s ease;
+    max-width: 300px;
+}
+
+.notification.success {
+    border-left: 4px solid #48bb78;
+}
+
+.notification.error {
+    border-left: 4px solid #f56565;
+}
+
+.notification.warning {
+    border-left: 4px solid #ed8936;
+}
+
+.notification.info {
+    border-left: 4px solid #4299e1;
+}
+
+@keyframes notificationSlideIn {
+    from {
+        opacity: 0;
+        transform: translateX(100%);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.notification-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 5px;
+}
+
+.notification-title {
+    font-weight: 600;
+    color: #4a5568;
+}
+
+.notification-close {
+    background: none;
+    border: none;
+    color: #a0aec0;
+    cursor: pointer;
+    font-size: 1.2rem;
+}
+
+.notification-message {
+    color: #718096;
+    font-size: 0.9rem;
+    line-height: 1.4;
+}
+
+/* Tooltip System */
+.tooltip {
+    position: relative;
+    display: inline-block;
+}
+
+.tooltip .tooltiptext {
+    visibility: hidden;
+    width: 200px;
+    background-color: #2d3748;
+    color: white;
+    text-align: center;
+    border-radius: 6px;
+    padding: 8px 12px;
+    position: absolute;
+    z-index: 1;
+    bottom: 125%;
+    left: 50%;
+    margin-left: -100px;
+    opacity: 0;
+    transition: opacity 0.3s;
+    font-size: 0.8rem;
+    line-height: 1.4;
+}
+
+.tooltip .tooltiptext::after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    margin-left: -5px;
+    border-width: 5px;
+    border-style: solid;
+    border-color: #2d3748 transparent transparent transparent;
+}
+
+.tooltip:hover .tooltiptext {
+    visibility: visible;
+    opacity: 1;
+}
+
+/* Responsive Components */
+@media (max-width: 768px) {
+    .command-buttons {
+        grid-template-columns: 1fr;
+    }
+    
+    .file-meta {
+        flex-direction: column;
+        gap: 5px;
+    }
+    
+    .peer-stats {
+        flex-direction: column;
+        gap: 5px;
+    }
+    
+    .notification {
+        right: 10px;
+        left: 10px;
+        max-width: none;
+    }
+    
+    .modal-content {
+        margin: 10% auto;
+        width: 95%;
+    }
+}
+
+/* Dark Mode Components */
+@media (prefers-color-scheme: dark) {
+    .progress-item {
+        background: #4a5568;
+        color: #e2e8f0;
+    }
+    
+    .peer-item {
+        background: #4a5568;
+        color: #e2e8f0;
+    }
+    
+    .peer-item:hover {
+        background: #2d3748;
+    }
+    
+    .file-item {
+        background: #4a5568;
+        color: #e2e8f0;
+    }
+    
+    .file-item:hover {
+        background: #2d3748;
+    }
+    
+    .notification {
+        background: #2d3748;
+        color: #e2e8f0;
+    }
+    
+    .notification-title {
+        color: #e2e8f0;
+    }
+    
+    .notification-message {
+        color: #a0aec0;
+    }
+}

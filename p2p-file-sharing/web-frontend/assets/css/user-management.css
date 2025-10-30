@@ -1,0 +1,219 @@
+/* User Management CSS for P2P File Sharing System */
+
+.user-management-actions {
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.user-list {
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+.user-item {
+    display: flex;
+    align-items: center;
+    padding: 15px;
+    background: #f7fafc;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    border: 2px solid transparent;
+    transition: all 0.3s ease;
+}
+
+.user-item:hover {
+    background: #edf2f7;
+    border-color: #e2e8f0;
+}
+
+.user-item.active {
+    background: #e6fffa;
+    border-color: #48bb78;
+    box-shadow: 0 0 0 1px rgba(72, 187, 120, 0.2);
+}
+
+.user-avatar {
+    width: 50px;
+    height: 50px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 1.2rem;
+    margin-right: 15px;
+    flex-shrink: 0;
+}
+
+.user-details {
+    flex: 1;
+    margin-right: 15px;
+}
+
+.user-name {
+    font-weight: 600;
+    color: #4a5568;
+    font-size: 1rem;
+    margin-bottom: 4px;
+}
+
+.user-username {
+    color: #718096;
+    font-size: 0.9rem;
+    margin-bottom: 6px;
+}
+
+.user-stats {
+    display: flex;
+    gap: 15px;
+    font-size: 0.8rem;
+    color: #a0aec0;
+}
+
+.user-stats span {
+    background: #e2e8f0;
+    padding: 2px 6px;
+    border-radius: 4px;
+}
+
+.user-actions {
+    display: flex;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+.user-info-content {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.user-name {
+    font-weight: 500;
+    color: #4a5568;
+}
+
+.user-status {
+    padding: 4px 8px;
+    border-radius: 12px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.user-status.online {
+    background: #48bb78;
+    color: white;
+}
+
+.user-status.offline {
+    background: #f56565;
+    color: white;
+}
+
+/* User Management Modal Specific Styles */
+#user-management-modal .modal-content {
+    max-width: 600px;
+}
+
+#create-user-modal .modal-content {
+    max-width: 500px;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .user-item {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .user-avatar {
+        margin-right: 0;
+        margin-bottom: 10px;
+    }
+    
+    .user-details {
+        margin-right: 0;
+        margin-bottom: 10px;
+    }
+    
+    .user-actions {
+        justify-content: center;
+    }
+    
+    .user-stats {
+        justify-content: center;
+    }
+}
+
+/* Animation for user switching */
+.user-item.switching {
+    animation: userSwitch 0.5s ease-in-out;
+}
+
+@keyframes userSwitch {
+    0% {
+        transform: scale(1);
+        opacity: 1;
+    }
+    50% {
+        transform: scale(1.05);
+        opacity: 0.8;
+    }
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+/* User creation form enhancements */
+#create-user-form .form-group {
+    margin-bottom: 15px;
+}
+
+#create-user-form label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 500;
+    color: #4a5568;
+}
+
+#create-user-form input {
+    width: 100%;
+    padding: 10px;
+    border: 2px solid #e2e8f0;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    transition: border-color 0.3s ease;
+}
+
+#create-user-form input:focus {
+    outline: none;
+    border-color: #667eea;
+}
+
+/* User management button in header */
+#user-management-btn {
+    margin-left: 10px;
+}
+
+/* Connection status layout adjustment */
+.connection-status {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+@media (max-width: 768px) {
+    .connection-status {
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    #user-management-btn {
+        margin-left: 0;
+    }
+}
